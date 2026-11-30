@@ -1,0 +1,114 @@
+#include <iostream>
+#include <ctime>
+#include <iomanip>
+using namespace std;
+int main()
+{
+    // Initialization
+    srand(time(0));
+    const int PATIENTS = 10;
+    int id_array[PATIENTS] = {0};
+    string name_array[PATIENTS];
+    float temprature_array[PATIENTS];
+    int oxygen_level_array[PATIENTS];
+
+    // Generating data by random functions for all patients
+    for (int i = 0; i < PATIENTS; i++)
+    {
+        // Unique ID generator for 10 patients
+        int id;
+        bool is_id_unique;
+        do
+        {
+            id = rand() % 900 + 100;
+            is_id_unique = true;
+            for (int j = 0; j < i && is_id_unique; j++)
+            {
+                if (id == id_array[j])
+                {
+                    is_id_unique = false;
+                }
+            }
+
+        } while (!is_id_unique);
+        id_array[i] = id;
+
+        // Random name generator
+        int name_len = rand() % 9 + 1;
+        string name = "";
+        name += static_cast<char>(rand() % 26 + 65);
+        for (int i = 0; i < name_len; i++)
+        {
+            char letter = rand() % 26 + 97;
+            name += letter;
+        }
+        name_array[i] = name;
+
+        // Random temprature generator in float between 98.6 to 104
+        int int_temprature = rand() % 54 + 986;
+        float last_digit = int_temprature % 10;
+        int_temprature /= 10;
+        float temprature = (static_cast<float>(int_temprature)) + (last_digit / 10);
+        temprature_array[i] = temprature;
+
+        // Random oxygen level generator between 85 to 100
+        int oxygen_level = rand() % 16 + 85;
+        oxygen_level_array[i] = oxygen_level;
+    }
+
+    // Printing Unsorted patients data 
+    cout << "Unsorted Arrays:" << endl;
+    cout << setw(20) << "IDs" << setw(20) << "Names" << setw(20) << "Tempratures" << setw(20) << "Oxygen levels" << endl;
+    cout << setw(20) << "-------------" << setw(20) << "-------------" << setw(20) << "-------------" << setw(20) << "-------------" << endl;
+    for (int i = 0; i < PATIENTS; i++)
+    {
+        cout << setw(15) << "Patient" << setw(4) << id_array[i] << ":" << setw(20) << name_array[i] << setw(20) << temprature_array[i] << setw(20) << oxygen_level_array[i] << endl;
+    }
+    cout << endl;
+
+    // Sorting patients data in ascending order of their IDs
+    for (int i = 1; i < PATIENTS; i++)
+    {
+        int id_key = id_array[i];
+        string name_key = name_array[i];
+        float temprature_key = temprature_array[i];
+        int oxygen_level_key = oxygen_level_array[i];
+        int j = i - 1;
+
+        while (j >= 0 && id_array[j] > id_key)
+        {
+            id_array[j + 1] = id_array[j];
+            name_array[j + 1] = name_array[j];
+            temprature_array[j + 1] = temprature_array[j];
+            oxygen_level_array[j + 1] = oxygen_level_array[j];
+            j--;
+        }
+        id_array[j + 1] = id_key;
+        name_array[j + 1] = name_key;
+        temprature_array[j + 1] = temprature_key;
+        oxygen_level_array[j + 1] = oxygen_level_key;
+    }
+
+    // Printing Sorted data
+    cout << "Sorted Arrays:" << endl;
+    cout << setw(20) << "IDs" << setw(20) << "Names" << setw(20) << "Tempratures" << setw(20) << "Oxygen levels" << endl;
+    cout << setw(20) << "-------------" << setw(20) << "-------------" << setw(20) << "-------------" << setw(20) << "-------------" << endl;
+    for (int i = 0; i < PATIENTS; i++)
+    {
+        cout << setw(15) << "Patient" << setw(4) << id_array[i] << ":" << setw(20) << name_array[i] << setw(20) << temprature_array[i] << setw(20) << oxygen_level_array[i] << endl;
+    }
+    cout << endl;
+    
+    // Finding and printing Critical Patients
+    cout << "Critical Patients:" << endl;
+    cout << setw(20) << "IDs" << setw(20) << "Names" << setw(20) << "Tempratures" << setw(20) << "Oxygen levels" << endl;
+    cout << setw(20) << "-------------" << setw(20) << "-------------" << setw(20) << "-------------" << setw(20) << "-------------" << endl;
+    for (int i = 0; i < PATIENTS; i++)
+    {
+        if (temprature_array[i] >= 100.4 || oxygen_level_array[i] < 94)
+            cout << setw(15) << "Patient" << setw(4) << id_array[i] << ":" << setw(20) << name_array[i] << setw(20) << temprature_array[i] << setw(20) << oxygen_level_array[i] << endl;
+    }
+
+    system("pause");
+    return 0;
+}
